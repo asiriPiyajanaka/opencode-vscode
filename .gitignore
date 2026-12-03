@@ -1,5 +1,11 @@
 node_modules/
 out/
 *.vsix
+*.tsbuildinfo
 .DS_Store
+.vscode-test/
+coverage/
+.env
+.env.*
 npm-debug.log*
+yarn-error.log*

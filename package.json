@@ -6,6 +6,15 @@
   "publisher": "local",
   "private": true,
   "license": "MIT",
+  "author": "asiriPiyajanaka",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asiriPiyajanaka/opencode-vscode.git"
+  },
+  "homepage": "https://github.com/asiriPiyajanaka/opencode-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/asiriPiyajanaka/opencode-vscode/issues"
+  },
   "engines": {
     "vscode": "^1.95.0"
   },
@@ -158,7 +167,7 @@
     "test:webview": "node scripts/webview-test.mjs",
     "smoke": "node scripts/smoke.mjs",
     "test": "npm run compile && npm run check:webview && npm run test:webview && npm run smoke",
-    "package": "vsce package --no-dependencies --allow-missing-repository"
+    "package": "vsce package --no-dependencies"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

@@ -2,6 +2,7 @@ src/**
 scripts/**
 .vscode/**
 node_modules/**
+out/**/*.map
 tsconfig.json
 package-lock.json
 *.vsix

@@ -1,5 +1,7 @@
 # OpenCode Sidebar
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A Codex-style chat sidebar for [OpenCode](https://opencode.ai) inside VS Code.
 
 This is an **unofficial**, local-first extension. It runs a private `opencode serve`
@@ -110,6 +112,13 @@ VS Code extension host
 - Windows is not tested.
 - This extension is not published to the Marketplace. Package it yourself.
 
+## Contributing
+
+Issues and pull requests are welcome at
+[asiriPiyajanaka/opencode-vscode](https://github.com/asiriPiyajanaka/opencode-vscode).
+Run `npm test` before sending a change; the smoke test needs a working OpenCode
+v2 CLI and at least one configured provider.
+
 ## License
 
-MIT. Not affiliated with OpenCode or OpenAI.
+MIT. See [LICENSE](LICENSE). Not affiliated with OpenCode or OpenAI.
