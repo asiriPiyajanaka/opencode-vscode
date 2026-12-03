@@ -1,0 +1,170 @@
+{
+  "name": "opencode-sidebar",
+  "displayName": "OpenCode Sidebar",
+  "description": "A Codex-style chat sidebar for OpenCode, with streaming replies, tool calls, and permissions.",
+  "version": "0.1.2",
+  "publisher": "local",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "opencode",
+    "ai",
+    "agent",
+    "chat",
+    "codex"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onView:opencode.chat",
+    "onCommand:opencode.open",
+    "onCommand:opencode.newSession",
+    "onCommand:opencode.addSelection",
+    "onCommand:opencode.addFile",
+    "onCommand:opencode.restartServer",
+    "onCommand:opencode.showLogs"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "opencode",
+          "title": "OpenCode",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "opencode": [
+        {
+          "id": "opencode.chat",
+          "name": "Chat",
+          "type": "webview",
+          "contextualTitle": "OpenCode"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "opencode.open",
+        "title": "OpenCode: Open Chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "opencode.newSession",
+        "title": "OpenCode: New Chat",
+        "icon": "$(add)"
+      },
+      {
+        "command": "opencode.addSelection",
+        "title": "OpenCode: Add Selection to Chat",
+        "icon": "$(add)"
+      },
+      {
+        "command": "opencode.addFile",
+        "title": "OpenCode: Add File to Chat"
+      },
+      {
+        "command": "opencode.restartServer",
+        "title": "OpenCode: Restart Server",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "opencode.showLogs",
+        "title": "OpenCode: Show Logs"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "opencode.addSelection",
+          "when": "editorHasSelection",
+          "group": "navigation@100"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "opencode.addFile",
+          "when": "resourceScheme == file",
+          "group": "navigation@100"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "opencode.newSession",
+          "when": "view == opencode.chat",
+          "group": "navigation@1"
+        },
+        {
+          "command": "opencode.restartServer",
+          "when": "view == opencode.chat",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "opencode.open",
+        "key": "cmd+alt+o",
+        "mac": "cmd+alt+o"
+      },
+      {
+        "command": "opencode.addSelection",
+        "key": "cmd+alt+k",
+        "mac": "cmd+alt+k",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "OpenCode",
+      "properties": {
+        "opencode.binaryPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Absolute path to the `opencode` CLI. Leave empty to auto-detect it."
+        },
+        "opencode.server.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Extra arguments passed to `opencode serve`."
+        },
+        "opencode.autoApprove": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Automatically approve permission requests with `once`. Use with care."
+        },
+        "opencode.showReasoning": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show the model's reasoning blocks."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "check:webview": "node --check media/main.js",
+    "test:webview": "node scripts/webview-test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "npm run compile && npm run check:webview && npm run test:webview && npm run smoke",
+    "package": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.2.1",
+    "jsdom": "^31.0.1",
+    "typescript": "^5.7.2"
+  }
+}
